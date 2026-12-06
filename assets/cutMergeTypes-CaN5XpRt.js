@@ -1,0 +1,1 @@
+var e=[2,3,4,5],t=[2,3,4,5];export{t as n,e as t};
