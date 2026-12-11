@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2f5d8a" />
+    <title>Fichas de Matemáticas</title>
+    <script type="module" crossorigin src="./assets/index-BkqqMGx9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BfCExLfI.css">
+    <style>/*
+ * LAUNCH LAYER styles (src/launch). vite.config.ts copies this file into index.html, so the launch screen is styled
+ * before the app's code arrives: every colour falls back to the default theme's until the theme's tokens load.
+ * The logo keeps the colours of public/icon.svg (it is the same drawing).
+ */
+
+.launch {
+  --logo-size: min(36vmin, 240px);
+  --logo-top: 40%;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: var(--paper, #fbf8f2);
+  color: var(--ink, #23262f);
+  font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fixed place: the first frame in index.html and the animated one are drawn exactly here. */
+.launch-logo {
+  position: absolute;
+  left: 50%;
+  top: var(--logo-top);
+  width: var(--logo-size);
+  height: var(--logo-size);
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+
+.launch-tile {
+  fill: #2f5d8a;
+}
+
+.launch-piece {
+  fill: #9ccbff;
+  stroke: #123d73;
+  stroke-width: 6;
+}
+
+.launch-unit {
+  fill: none;
+  stroke: #f5b700;
+  stroke-width: 10;
+}
+
+.launch-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--logo-top) + var(--logo-size) / 2 + 3vmin);
+  padding: 0 16px;
+  text-align: center;
+}
+
+.launch-title {
+  margin: 0;
+  font-size: clamp(1.4rem, 5.5vmin, 2.4rem);
+  line-height: 1.15;
+  color: var(--primary, #2f5d8a);
+}
+
+.launch-subtitle {
+  margin: 0.3em 0 0;
+  font-size: clamp(1rem, 3.4vmin, 1.4rem);
+  color: var(--ink-soft, #565b68);
+}
+
+.launch-details {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(12px, 3vmin);
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  font-size: clamp(0.8rem, 2.6vmin, 1rem);
+  color: var(--ink-soft, #565b68);
+}
+
+/* The installed version, at the foot of the home page. */
+.version-tag {
+  margin: 32px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-soft, #565b68);
+}
+
+/* ---------- Novedades: a window over the app after an update ---------- */
+.whats-new {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 3px solid var(--primary, #2f5d8a);
+  border-radius: var(--radius, 14px);
+  background: var(--card, #fff);
+  color: var(--ink, #23262f);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+}
+
+.whats-new::backdrop {
+  background: rgb(20 30 45 / 0.45);
+}
+
+.whats-new[open] {
+  animation: whats-new-in 0.25s ease-out;
+}
+
+@keyframes whats-new-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whats-new[open] {
+    animation: none;
+  }
+}
+
+.whats-new-box {
+  padding: 8px 20px 20px;
+}
+
+.whats-new-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.whats-new-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.whats-new-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--primary, #2f5d8a);
+}
+
+/* At least 48 px to touch, in the corner. */
+.whats-new-close {
+  min-width: var(--touch, 48px);
+  min-height: var(--touch, 48px);
+  margin-right: -8px;
+}
+
+.whats-new-version h3 {
+  margin: 12px 0 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft, #565b68);
+}
+
+.whats-new-version ul {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.whats-new-version li {
+  margin: 6px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+@media (max-height: 500px) {
+  .whats-new-box {
+    padding: 4px 16px 12px;
+  }
+
+  .whats-new-version li {
+    margin: 3px 0;
+    font-size: 1rem;
+  }
+}
+</style>
+  <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+  <body>
+    <!-- The first frame of the launch screen goes in here (src/launch/boot.html); the app replaces it. -->
+    <div id="root"><!--
+  First frame of the launch screen (src/launch), shown while the app's code loads. vite.config.ts copies it into
+  index.html. It must match the first frame of SplashScreen (tile and yellow frame, same place) so nothing jumps.
+-->
+<div class="launch" data-launch-boot aria-hidden="true">
+  <svg class="launch-logo" viewBox="0 0 512 512">
+    <rect class="launch-tile" width="512" height="512" rx="96" />
+    <rect class="launch-unit" x="70" y="144" width="372" height="102" rx="14" />
+  </svg>
+</div></div>
+    <!--
+      Safety net written in old-style JavaScript so it runs in any browser: if the app fails to start
+      (e.g. a browser too old for it), show what happened instead of an empty page.
+    -->
+    <script>
+      (function () {
+        var shown = false;
+        function report(detail) {
+          var root = document.getElementById('root');
+          // The first frame of the launch screen is there from the start: it does not mean the app has started.
+          var boot = root && root.querySelector('[data-launch-boot]');
+          if (shown || (root && root.children.length > (boot ? 1 : 0))) return;
+          shown = true;
+          if (boot) boot.parentNode.removeChild(boot);
+          var box = document.createElement('div');
+          box.setAttribute('role', 'alert');
+          box.style.cssText =
+            'margin:24px auto;max-width:680px;padding:16px 20px;border:3px solid #c47a12;border-radius:14px;' +
+            'background:#fff8e1;color:#23262f;font:16px/1.4 system-ui,sans-serif';
+          box.innerHTML =
+            '<strong>La app no ha podido arrancar en este navegador.</strong>' +
+            '<p style="margin:8px 0">Detalle:</p><pre style="white-space:pre-wrap;margin:0;font-size:13px"></pre>';
+          box.querySelector('pre').textContent = detail + '\n\nNavegador: ' + navigator.userAgent;
+          document.body.appendChild(box);
+        }
+        window.addEventListener('error', function (e) {
+          report((e.error && e.error.stack) || e.message || 'Error al cargar ' + (e.target && e.target.src));
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          report(String((e.reason && e.reason.stack) || e.reason));
+        });
+        setTimeout(function () {
+          report('La página no ha terminado de cargar en 15 segundos.');
+        }, 15000);
+      })();
+    </script>
+  </body>
+</html>
